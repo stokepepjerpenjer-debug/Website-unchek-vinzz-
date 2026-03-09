@@ -1,0 +1,254 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Vinzz Store</title>
+<style>
+.wheel-text{
+position:absolute;
+width:100%;
+height:100%;
+top:0;
+left:0;
+pointer-events:none;
+font-size:12px;
+font-weight:bold;
+text-align:center;
+}
+
+.wheel-text span{
+position:absolute;
+left:50%;
+top:50%;
+transform-origin:0 0;
+}
+body{margin:0;font-family:Arial;background:#0f172a;color:white;}
+header{background:#111827;padding:15px;text-align:center;font-size:22px;font-weight:bold;}
+.container{padding:20px;}
+.card{background:#1e293b;padding:15px;border-radius:12px;margin-bottom:15px;}
+button{padding:12px;border:none;border-radius:8px;background:#22c55e;color:white;font-weight:bold;width:100%;cursor:pointer;margin-top:5px;}
+button:hover{opacity:0.9;}
+select{width:100%;padding:10px;border-radius:8px;margin-top:5px;}
+.menu{position:fixed;left:10px;top:10px;font-size:24px;cursor:pointer;}
+.star{position:fixed;right:10px;top:10px;background:#facc15;color:black;padding:6px 10px;border-radius:20px;font-weight:bold;cursor:pointer;}
+.cs{position:fixed;right:15px;bottom:15px;background:#22c55e;width:55px;height:55px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:25px;cursor:pointer;}
+#wheel-container{position:relative;width:260px;height:260px;margin:auto;margin-top:15px;}
+#wheel{width:260px;height:260px;border-radius:50%;border:8px solid white;transition: transform 5s cubic-bezier(.17,.67,.83,.67);background:conic-gradient(#22c55e 0 51deg,#3b82f6 51deg 102deg,#f59e0b 102deg 153deg,#ef4444 153deg 204deg,#8b5cf6 204deg 255deg,#06b6d4 255deg 306deg,#f43f5e 306deg 360deg);}
+.pointer{position:absolute;top:-15px;left:50%;transform:translateX(-50%);width:0;height:0;border-left:15px solid transparent;border-right:15px solid transparent;border-bottom:25px solid white;z-index:10;}
+.trx-bar{position:fixed;bottom:0;left:0;width:100%;background:#111827;color:#22c55e;padding:8px;font-size:14px;border-top:1px solid #333;}
+</style>
+</head>
+<body>
+
+<div class="menu" onclick="openPengetahuan()">☰</div>
+<div class="star" onclick="openSpinner()">⭐ <span id="poin">0</span> poin</div>
+<header>Vinzz Unchek</header>
+
+<div class="container">
+
+<!-- CREATE UNCHECK BIASA -->
+<div class="card">
+<h3>Create Unchek Biasa (60% mendapatkan akun)</h3>
+<select id="listUnchek">
+<option>Unchek 5K → 15 Unchek</option>
+<option>Unchek 10K → 35 Unchek</option>
+<option>Unchek 20K → 80 Unchek</option>
+<option>Unchek 50K → 170 Unchek</option>
+</select>
+<button onclick="createUnchek('biasa')">Create</button>
+<p style="font-size:12px;color:#f59e0b;">*Anda perlu membayar sebelum melakukan create</p>
+</div>
+
+<!-- CREATE UNCHECK VVIP -->
+<div class="card">
+<h3>Create Unchek VVIP (99% mendapatkan akun)</h3>
+<select id="listUnchekVVIP">
+<option>Unchek VVIP 15K → 20 Unchek</option>
+<option>Unchek VVIP 20K → 35 Unchek</option>
+<option>Unchek VVIP 30K → 70 Unchek</option>
+</select>
+<button onclick="createUnchek('vvip')">Create VVIP</button>
+<p style="font-size:12px;color:#f59e0b;">*Anda perlu membayar sebelum melakukan create</p>
+</div>
+
+<!-- PEMBAYARAN -->
+<div class="card">
+<h3>Pembayaran</h3>
+<select id="metode">
+<option>Pilih metode pembayaran</option>
+<option>DANA</option>
+<option>OVO</option>
+<option>GOPAY</option>
+<option>QRIS</option>
+</select>
+<button onclick="konfirmasiBayar()">Konfirmasi Pembayaran</button>
+<p id="payment"></p>
+<p>Timer: <span id="timer">15:00</span></p>
+</div>
+
+<!-- KODE UNIK PAYMENT -->
+<div class="card">
+<h3>Kode Unik Payment</h3>
+<p id="kode">Belum tersedia</p>
+</div>
+
+<!-- SPINNER -->
+<div class="card spinnerBox" id="spinBox">
+<h3>Spin poin untuk mendapatkan hadiah</h3>
+<div id="wheel-container">
+
+<div class="pointer"></div>
+
+<div id="wheel"></div>
+
+<div class="wheel-text">
+<span style="transform:rotate(-10deg) translate(60px)">Akun ML</span>
+<span style="transform:rotate(78deg) translate(60px)">Akun FF</span>
+<span style="transform:rotate(125deg) translate(60px)">Saldo</span>
+<span style="transform:rotate(33deg) translate(60px)">Hp Oppo A31</span>
+<span style="transform:rotate(178deg) translate(45px)">Unchek VVIP</span>
+<span style="transform:rotate(240deg) translate(56px)">Unchek</span>
+<span style="transform:rotate(300deg) translate(55px)">Coba Lagi</span>
+</div>
+
+</div>
+<br>
+<button onclick="spin()">Spin (150 poin)</button>
+</div>
+
+<!-- TUKAR POIN LANGSUNG -->
+<div class="card">
+<h3>Tukar Poin</h3>
+<button onclick="tukarHadiah('unchek')">50 poin → Saldo (10k)</button>
+<button onclick="tukarHadiah('unchek')">100 poin → Unchek VVIP</button>
+<button onclick="tukarHadiah('saldo')">200 poin → Saldo (30k)</button>
+<button onclick="tukarHadiah('unchek')">250 poin → Saldo (50k)</button>
+<button onclick="tukarHadiah('akun')">
+  330 poin → Akun FF/ML SULTAN</button>
+<button onclick="tukarHadiah('akun')">2.000 poin → HP OPPO A31</button>
+<p>Kode Tukar Anda: <span id="kodeTukar">Belum Ada</span></p>
+</div>
+
+<!-- RIWAYAT -->
+<div class="card">
+<h3>Riwayat Aktivitas</h3>
+<ul id="history"></ul>
+</div>
+
+</div>
+
+<div class="cs" onclick="openCS()">💬</div>
+<div class="trx-bar" id="trxBar">Vinzz System Online | Semua Transaksi akan muncul di bawah</div>
+
+<script>
+let poin=0, klik=0, bayar=false, timerStarted=false, time=900, intervalTimer
+let kodeHadiahAktif="", hadiahTersembunyi=""
+
+// UPDATE POIN
+function updatePoin(){document.getElementById("poin").innerText=poin}
+
+// CREATE UNCHECK
+function createUnchek(tipe){
+if(!bayar){klik++; if(klik%4==0){alert("Selesaikan pembayaran terlebih dahulu");} return;}
+let list=(tipe=='biasa')?document.getElementById("listUnchek").value:document.getElementById("listUnchekVVIP").value
+document.getElementById("history").innerHTML += "<li>Create "+tipe+" berhasil: "+list+"</li>"
+}
+
+// PEMBAYARAN
+function konfirmasiBayar(){
+let metode=document.getElementById("metode").value
+if(metode=="Pilih metode pembayaran"){alert("Pilih metode pembayaran terlebih dahulu"); return;}
+let nomor=""
+if(metode=="DANA") nomor="085701049120"
+if(metode=="OVO") nomor="085640820536"
+if(metode=="GOPAY") nomor="085640820536"
+if(metode=="QRIS") nomor="QR MINTA KE ADMIN!"
+document.getElementById("payment").innerText=nomor
+document.getElementById("history").innerHTML += "<li>Pembayaran dikonfirmasi: "+metode+" | Nomor: "+nomor+"</li>"
+if(!timerStarted){timerStarted=true;intervalTimer=setInterval(startTimer,1000); alert("Timer pembayaran 15 menit dimulai")}
+}
+
+// TIMER PEMBAYARAN
+function startTimer(){
+let m=Math.floor(time/60), s=time%60
+if(s<10)s="0"+s
+document.getElementById("timer").innerText=m+":"+s
+if(time==0){
+clearInterval(intervalTimer)
+bayar=true
+let kode="K"+Math.floor(Math.random()*99999)
+document.getElementById("kode").innerText=kode
+document.getElementById("history").innerHTML += "<li>Pembayaran selesai | Kode: "+kode+"</li>"
+poin+=200
+updatePoin()
+}
+time--
+}
+
+// SPINNER
+let spinSound = new Audio('https://www.soundjay.com/button/sounds/button-16.mp3')
+function openSpinner(){document.getElementById("spinBox").style.display="block"}
+let hadiahArr=["Saldo 10K","Saldo 30K","Unchek VVIP","Unchek Biasa","Akun ML","Akun FF","Coba Lagi","HP OPPO A31"]
+let peluangArr=[0.03,0.02,0.30,0.30,0.25,0.20,0.0]
+function spin(){
+if(poin<150){alert("Poin kurang, selesaikan transaksi");return}
+poin-=150
+updatePoin()
+spinSound.play()
+let rand=Math.random(), total=0
+for(let i=0;i<hadiahArr.length;i++){total+=peluangArr[i]; if(rand<=total){hadiahTersembunyi=hadiahArr[i]; break;}}
+let angka=Math.floor(Math.random()*301)+500
+kodeHadiahAktif="KyGpcZbQDw"+angka
+alert("Selamat! Anda mendapatkan hadiah! Gunakan kode berikut untuk menukar hadiah (ss dan kirim bukti ke admin!): "+kodeHadiahAktif)
+document.getElementById("kodeTukar").innerText=kodeHadiahAktif
+document.getElementById("history").innerHTML += "<li>Spin → "+hadiahTersembunyi+" | Kode: "+kodeHadiahAktif+"</li>"
+let posisi={"Akun ML":18,"Akun FF":10,"Saldo":210,"Unchek VVIP":190,"Unchek Biasa":180,"Coba Lagi":150,"HP OPPO A31":0,}
+let wheel=document.getElementById("wheel")
+let deg=(360*8)+posisi[hadiahTersembunyi]
+wheel.style.transform="rotate(-"+deg+"deg)"
+}
+
+// TUKAR POIN LANGSUNG
+function tukarHadiah(tipe){
+let poinDibutuhkan=(tipe=='unchek')?100:(tipe=='saldo')?200:250
+if(poin<poinDibutuhkan){alert("Poin kurang, selesaikan transaksi"); return;}
+poin-=poinDibutuhkan
+updatePoin()
+let angka=Math.floor(Math.random()*301)+500
+kodeHadiahAktif="KyGpcZbQDw"+angka
+hadiahTersembunyi=(tipe=='unchek')?"Unchek Biasa":(tipe=='saldo')?"Saldo":"Akun FF/ML"
+alert("Anda menukar poin untuk hadiah! Kode Tukar (jangan lupa ss dan kirim kode ke admin!): "+kodeHadiahAktif)
+document.getElementById("kodeTukar").innerText=kodeHadiahAktif
+document.getElementById("history").innerHTML += "<li>Tukar poin → "+hadiahTersembunyi+" | Kode: "+kodeHadiahAktif+"</li>"
+}
+
+// CS & PENGETAHUAN
+function openCS(){alert("Hubungi CS via WhatsApp: +62 851-6501-4239, jika ada kesalahan mohon hubungi admin, maka anda akan mendapatkan reaward")}
+function openPengetahuan(){alert("Pengetahuan / Cara Penggunaan Vinzz Store:\n- Pilih Unchek\n- Lakukan pembayaran\n- Setiap transaksi mendapatkan poin 10, dan Gunakan poin untuk spin / tukar hadiah")}
+
+// FAKE TRX
+function fakeTRX(){
+
+let namaArr=["Indra","Anjas","Bagas","Rizky","Dian","Yusuf","Muhammad","Ahmad","Abdul","Hidayat","Fahri","Ali","Fathir","Fauzi","Maulana","Ardiansyah","Akbar","Ramadhan","Saputra","Hasbi","Harisullah","Firmansyah","Aziz","Fadel","Fawwaz","Zahra","Alya","Siti","Nur","Putri","Sarah","Fitri","Rina","Amelia","Syifa","Nayla","Sukma","Wahyu","Pratama","Wijaya","Gunawan","Santoso","Susanto","Wibowo","Setiawan","Nugroho","Kusuma","Prasetyo","Widodo","Hartono","Pramono","Cahyo","Baskoro","Dewa","Rama","Wisnu","Surya","Ratih","Laksmi","Saraswati","Pertiwi","Ayu","Ratna","Dewi","Puspita","Utami","Astuti","Retno","Handayani","Wulandari","Dyah"]
+
+let hadiahFakeArr=["akun ML","akun FF","saldo","unchek","Nukar hadiah","Mendapatkan akun dari Spinner","Menukar Saldo","Menukar Unchek","Telah Melakukan Pembayaran","Telah Menukarkan hadiah utama sebuah Hp🤩🔥"]
+
+let randomNama=namaArr[Math.floor(Math.random()*namaArr.length)]
+
+let randomHadiah=hadiahFakeArr[Math.floor(Math.random()*hadiahFakeArr.length)]
+
+let nominal=Math.floor(Math.random()*50+5)*1000
+
+let trxText=randomNama+" telah membeli unchek Rp"+nominal.toLocaleString("id-ID")+", dan mendapatkan "+randomHadiah
+
+document.getElementById("trxBar").innerText=trxText
+
+document.getElementById("history").innerHTML += "<li>Telah Mendapatkan: "+trxText+"</li>"
+
+}
+
+setInterval(fakeTRX,16000)
+</script>
+
+</body>
+</html>
